@@ -1,12 +1,12 @@
 import express, { Router } from 'express';
 import path from 'path';
+import morgan from 'morgan';
 
 interface Options {
   port: number;
   routes: Router;
   public_path?: string;
 }
-
 
 export class Server {
 
@@ -23,12 +23,11 @@ export class Server {
     this.routes = routes;
   }
 
-  
-  
   async start() {
     
 
     //* Middlewares
+    this.app.use( morgan('dev') ); // HTTP request logger
     this.app.use( express.json() ); // raw
     this.app.use( express.urlencoded({ extended: true }) ); // x-www-form-urlencoded
 
